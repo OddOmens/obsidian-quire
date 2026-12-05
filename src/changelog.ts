@@ -10,8 +10,8 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
 	{
-		version: "2026.11.1",
-		date: "2026-11-15",
+		version: "2026.12.1",
+		date: "2026-12-05",
 		notes: [
 			"Quire's own block editor for Quire pages: Quire's page layout and title, and the same blocks, drag handles, formatting toolbar and / menu as Quire, saving the same Markdown. Rename a page by editing its title. Switch to Obsidian's Markdown editor in settings, or per page with “Edit as Markdown”.",
 				"Blocks look as they do in Quire, in Quire's font (Inter, or Obsidian's fonts if you prefer): PDFs show their pages, and players, code and diagrams match Quire's styling.",

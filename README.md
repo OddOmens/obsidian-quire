@@ -1,6 +1,6 @@
 # Quire for Obsidian
 
-Version 2026.11.1. Work in Obsidian the way Quire works: spaces, pages with sub-pages, tasks, a calendar, a graph and databases. Use it on its own, or two-way sync with your self-hosted Quire server.
+Version 2026.12.1. Work in Obsidian the way Quire works: spaces, pages with sub-pages, tasks, a calendar, a graph and databases. Use it on its own, or two-way sync with your self-hosted Quire server.
 
 ## Quire's block editor
 

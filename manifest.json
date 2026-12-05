@@ -1,7 +1,7 @@
 {
   "id": "quire",
   "name": "Quire",
-  "version": "2026.11.1",
+  "version": "2026.12.1",
   "minAppVersion": "1.11.4",
   "description": "Work in Obsidian the way Quire does: spaces, pages with sub-pages, tasks, calendar, graph and databases. Use it on its own, or sync with your self-hosted Quire server.",
   "author": "Odd Omens",
