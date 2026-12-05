@@ -1,0 +1,8 @@
+# Trying the plugin locally
+
+A throwaway Quire server and an Obsidian vault for testing, separate from any real Quire you run.
+
+- **Server:** `QUIRE_DEV_PASSWORD=<a password you choose> ./dev/start-test-server.sh` serves Quire at http://127.0.0.1:8297, signed in to with that password. Its pages live in `dev/server/notes/`; delete `dev/server/` to start over.
+- **Vault:** `dev/Quire Test Vault/` has the plugin installed and pointed at that server. After `npm run build`, copy `main.js`, `manifest.json` and `styles.css` into its `.obsidian/plugins/quire/` again (or run `npm run install-dev`).
+- **Server binary:** `dev/bin/quire` is Quire's server built from OddOmens/Quire (`make build` there, then copy `bin/quire` here).
+- **Editor preview:** `dev/editor-preview/` draws a page in Quire's block editor inside a copy of Obsidian's page structure, with Obsidian's own stylesheet (read from the installed app), so the editor's styling can be checked in a browser. Run `npm run build`, then `node dev/editor-preview/build.mjs`, then serve `dev/editor-preview/out/` (for example `python3 -m http.server -d dev/editor-preview/out 8299`). The page shown is `sample/Work/All blocks.md`, which has every block from Quire's `/` menu; databases are read and changed with the plugin's own local store (changes stay in memory until the page reloads; `window.files` shows them), and formula values and a bookmark card come from answers saved from the test server in `sample/api/`. Add `?page=Work/Meeting notes.md` (or `Work/Budget.md`, a database page), `?theme=light`, `?mode=read`, `?width=full` or `narrow`, or `?empty=1` to the address. `comparison/index.html` (not kept in git) shows each block in Quire and in the plugin side by side.

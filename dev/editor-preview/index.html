@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Quire editor preview</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Fills the window the way Obsidian's main pane does. */
+  html, body { height: 100%; margin: 0; }
+  .workspace-leaf, .workspace-leaf-content { height: 100vh; }
+</style>
+</head>
+<body class="mod-macos is-frameless">
+<div class="app-container"><div class="horizontal-main-container"><div class="workspace">
+<div class="workspace-split mod-vertical mod-root"><div class="workspace-tabs mod-top mod-active"><div class="workspace-tab-container">
+<div class="workspace-leaf mod-active"><div class="workspace-leaf-content" data-type="quire-blocks">
+  <div class="view-header"><div class="view-header-title-container"><div class="view-header-title">Preview page</div></div></div>
+  <div class="view-content quire-block-editor quire-editor-scope"></div>
+</div></div>
+</div></div></div>
+</div></div></div>
+<div class="notice-container"></div>
+<script src="preview.js"></script>
+</body>
+</html>

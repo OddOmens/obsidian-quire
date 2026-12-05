@@ -1,0 +1,14 @@
+node_modules/
+main.js
+*.map
+data.json
+.DS_Store
+# Local test server and vault (see dev/README.md)
+dev/bin/
+dev/server/
+dev/Quire Test Vault/
+dev/editor-preview/out/
+dev/editor-preview/comparison/
+build/
+styles.css
+.claude/settings.local.json

@@ -1,0 +1,654 @@
+/*
+ * Styles for Quire's block editor inside Obsidian, built with Tailwind
+ * (build-css.mjs) into the plugin's styles.css.
+ *
+ * Quire's components are styled with Tailwind classes. Tailwind's global
+ * reset ("preflight") is left out, and build-css.mjs limits every rule to
+ * the editor (.quire-editor-scope), so nothing here restyles the rest of
+ * Obsidian. Quire's colour names are mapped to Obsidian's theme colours, so
+ * the editor follows whatever theme is in use.
+ */
+
+@import "tailwindcss/theme.css" layer(theme);
+/* Tailwind's reset, which Quire's components are written against. It is left
+   out of any layer so it outranks Obsidian's equally simple element rules
+   (h1, hr, a, ...); build-css.mjs limits it to the editor like the rest. */
+@import "tailwindcss/preflight.css";
+@import "tailwindcss/utilities.css" layer(utilities) important;
+@import "tw-animate-css";
+
+@source "./editor";
+@source "./components";
+@source "./hooks";
+@source "../editor";
+
+/* Obsidian marks dark mode on <body>. */
+@custom-variant dark (&:is(.theme-dark *));
+
+@theme inline {
+    --font-heading: var(--quire-sans);
+    --font-sans: var(--quire-sans);
+    --font-mono: var(--quire-mono);
+    --color-brand: var(--brand);
+    --color-brand-foreground: var(--brand-foreground);
+    --color-brand-soft: var(--brand-soft);
+    --color-link: var(--link);
+    --color-tag: var(--tag);
+    --color-tag-soft: var(--tag-soft);
+    --color-mark: var(--mark);
+    --color-surface: var(--surface);
+    --color-canvas: var(--canvas);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Quire's colour names, from Obsidian's theme. */
+.quire-editor-scope {
+    /* Quire's fonts: Inter (built into styles.css by build-css.mjs) and the system's monospace.
+       The "Editor font" setting switches to Obsidian's (body.quire-obsidian-font, below). */
+    --quire-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --quire-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+    --font-sans: var(--quire-sans);
+    --font-heading: var(--quire-sans);
+    --font-mono: var(--quire-mono);
+    font-family: var(--quire-sans);
+    /* Native controls (audio and video players, date pickers) follow the theme, as in Quire. */
+    color-scheme: light;
+    --background: var(--background-primary);
+    --foreground: var(--text-normal);
+    --canvas: var(--background-secondary);
+    /* Quire's surface (table headers, quote callouts) is a shade darker than the page. */
+    --surface: color-mix(in srgb, var(--background-primary) 98%, black);
+    --card: var(--background-primary);
+    --card-foreground: var(--text-normal);
+    /* Pop-up menus use the colour of Obsidian's own menus. */
+    --popover: var(--menu-background, var(--background-secondary));
+    --popover-foreground: var(--text-normal);
+    --primary: var(--interactive-accent);
+    --primary-foreground: var(--text-on-accent);
+    --secondary: var(--background-modifier-hover);
+    --secondary-foreground: var(--text-normal);
+    --muted: var(--background-modifier-hover);
+    --muted-foreground: var(--text-muted);
+    --accent: var(--background-modifier-hover);
+    --accent-foreground: var(--text-normal);
+    --destructive: var(--text-error);
+    --border: var(--background-modifier-border);
+    --input: var(--background-modifier-border);
+    --ring: var(--interactive-accent);
+    --brand: var(--interactive-accent);
+    --brand-foreground: var(--text-on-accent);
+    --brand-soft: color-mix(in srgb, var(--interactive-accent) 14%, transparent);
+    --link: var(--link-color, var(--text-accent));
+    --tag: var(--tag-color, var(--text-accent));
+    --tag-soft: var(--tag-background, color-mix(in srgb, var(--text-accent) 12%, transparent));
+    --mark: var(--text-highlight-bg);
+    --radius: 0.625rem;
+    --kb: 0px;
+    --touchbar-h: 0px;
+    --tabbar-h: 0px;
+    --topbar-h: 0px;
+    --sat: 0px;
+    --sab: 0px;
+    --sal: 0px;
+    --sar: 0px;
+    --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+    --chart-1: #4c6ef5;
+    --chart-2: #12b886;
+    --chart-3: #fa5252;
+    --chart-4: #f59f00;
+    --chart-5: #7950f2;
+    /* Editor blocks */
+    --code-bg: #fafafa;
+    --code-border: #e8e8e8;
+    --callout-note-bg: #e7f5ff; --callout-note-fg: #1971c2;
+    --callout-tip-bg: #ebfbee; --callout-tip-fg: #2f9e44;
+    --callout-warning-bg: #fff9db; --callout-warning-fg: #e67700;
+    --callout-danger-bg: #fff5f5; --callout-danger-fg: #e03131;
+    --hl-keyword: #c2255c; --hl-string: #2b8a3e; --hl-number: #e8590c; --hl-comment: #868e96;
+    --hl-title: #5f3dc4; --hl-type: #1864ab; --hl-attr: #0b7285; --hl-meta: #868e96;
+}
+
+.theme-dark .quire-editor-scope,
+.theme-dark.quire-editor-scope {
+    color-scheme: dark;
+    --surface: color-mix(in srgb, var(--background-primary) 83%, black);
+
+    --code-bg: #141416;
+    --code-border: #2a2a2d;
+    --callout-note-bg: #1c2a3d; --callout-note-fg: #74c0fc;
+    --callout-tip-bg: #17301f; --callout-tip-fg: #69db7c;
+    --callout-warning-bg: #352b10; --callout-warning-fg: #ffd43b;
+    --callout-danger-bg: #3a1d1f; --callout-danger-fg: #ff8787;
+    --hl-keyword: #f783ac; --hl-string: #8ce99a; --hl-number: #ffa94d; --hl-comment: #868e96;
+    --hl-title: #b197fc; --hl-type: #74c0fc; --hl-attr: #66d9e8; --hl-meta: #909296;
+}
+
+/* Settings → Editor font → Obsidian's: the text and code fonts of Obsidian's appearance settings. */
+body.quire-obsidian-font .quire-editor-scope {
+    --quire-sans: var(--font-text);
+    --quire-mono: var(--font-monospace);
+}
+
+/*
+ * Obsidian styles every button, text box and checkbox with rules more
+ * specific than Tailwind's reset (like `button:not(.clickable-icon)` and
+ * `input[type='text']:focus`), which gave the editor's controls Obsidian's
+ * grey button boxes. They're reset again here at matching strength. Quire's
+ * own rules below are more specific still, and its Tailwind classes are
+ * marked important, so both still apply on top.
+ */
+.quire-editor-scope button,
+.quire-editor-scope button:hover,
+.quire-editor-scope button:focus-visible {
+    display: inline-block;
+    align-items: normal;
+    justify-content: normal;
+    height: auto;
+    padding: 0;
+    /* Width and style only: the shorthand would also reset the border colour Quire sets. */
+    border-width: 0;
+    border-style: solid;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    white-space: normal;
+    cursor: pointer;
+    user-select: none;
+}
+
+.quire-editor-scope :is(input, textarea, select),
+.quire-editor-scope :is(input, textarea, select):is(:hover, :focus, :active) {
+    padding: 0;
+    /* Width and style only: the shorthand would also reset the border colour Quire sets. */
+    border-width: 0;
+    border-style: solid;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+}
+
+/* Obsidian fades disabled buttons; Quire fades only the ones its own classes say to. */
+.quire-editor-scope button:is([disabled], [aria-disabled="true"]) {
+    opacity: 1;
+    cursor: default;
+}
+
+/* Obsidian gives audio players a fixed height and its own box; Quire uses the browser's player as it is. */
+.quire-editor-scope audio {
+    height: revert;
+}
+.quire-editor-scope audio::-webkit-media-controls-enclosure {
+    border: 0;
+    border-radius: revert;
+    background-color: revert;
+}
+
+/* Obsidian draws its own tick on checked checkboxes; Quire draws one too. */
+.quire-editor-scope input[type="checkbox"] {
+    position: static;
+}
+.quire-editor-scope input[type="checkbox"]:checked::after {
+    content: none;
+}
+
+/*
+ * Obsidian sizes, spaces and colours headings, bold and italic text for its
+ * own notes. Quire's rules below set what they need and leave the rest as
+ * the surrounding text, so those are reset to follow the text here.
+ */
+.quire-editor-scope :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+    color: inherit;
+    font-family: inherit;
+    font-style: inherit;
+    font-variant: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+}
+.quire-editor-scope :is(strong, em) {
+    color: inherit;
+}
+.quire-editor-scope hr {
+    margin: 0;
+}
+/* Obsidian's code highlighting styles code blocks for its own notes. */
+.quire-editor-scope code[class*="language-"] {
+    line-height: inherit;
+    text-align: inherit;
+}
+
+/*
+ * Obsidian has its own styles for a few class names Quire's editor also uses
+ * (its callouts and embeds). What those add on top of Quire's look is undone
+ * here: the blend mode and clipping on callouts, the invisible character
+ * after callout icons (which made callouts a line taller) and the title
+ * padding and sizes.
+ */
+.quire-editor-scope .callout {
+    overflow: visible;
+    mix-blend-mode: normal;
+}
+.quire-editor-scope :is(.callout-icon, .callout-fold)::after {
+    content: none;
+}
+.quire-editor-scope .callout-title {
+    display: block;
+    gap: normal;
+    padding: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+.quire-editor-scope .embed-title {
+    display: block;
+    gap: normal;
+    padding: 0;
+    font-size: inherit;
+}
+
+/* The editor's own colours for borders, as Quire's reset sets them. */
+.quire-editor-scope,
+.quire-editor-scope *,
+.quire-editor-scope ::before,
+.quire-editor-scope ::after {
+    border-color: var(--border);
+}
+
+/* ───────────── Page content (editor and read-only views) ───────────── */
+
+.page-content .ProseMirror {
+  outline: none;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--foreground);
+  word-wrap: break-word;
+  padding-bottom: 30vh;
+}
+.page-content.compact .ProseMirror { padding-bottom: 2rem; }
+.page-content .ProseMirror > * + * { margin-top: 0.5rem; }
+.page-content .ProseMirror p { margin: 0; }
+.page-content .ProseMirror > p + p,
+.page-content .ProseMirror li p + p { margin-top: 0.5rem; }
+.page-content .ProseMirror h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; margin-top: 2rem; }
+.page-content .ProseMirror h2 { font-size: 1.375rem; font-weight: 650; letter-spacing: -0.015em; line-height: 1.35; margin-top: 1.75rem; }
+.page-content .ProseMirror h3 { font-size: 1.125rem; font-weight: 650; line-height: 1.4; margin-top: 1.5rem; }
+.page-content .ProseMirror h4, .page-content .ProseMirror h5, .page-content .ProseMirror h6 { font-weight: 650; margin-top: 1.25rem; }
+.page-content .ProseMirror > :first-child { margin-top: 0; }
+.page-content .ProseMirror :is(h1, h2, h3, h4, h5, h6) { scroll-margin-top: 5rem; }
+
+.page-content .ProseMirror ul, .page-content .ProseMirror ol { padding-left: 1.5rem; }
+.page-content .ProseMirror ul { list-style: disc; }
+.page-content .ProseMirror ul ul { list-style: circle; }
+.page-content .ProseMirror ol { list-style: decimal; }
+.page-content .ProseMirror li { margin: 0.125rem 0; }
+.page-content .ProseMirror li::marker { color: var(--muted-foreground); }
+
+.page-content .ProseMirror ul[data-type="taskList"] { list-style: none; padding-left: 0.125rem; }
+.page-content .ProseMirror ul[data-type="taskList"] ul[data-type="taskList"] { padding-left: 1.5rem; }
+.page-content .ProseMirror ul[data-type="taskList"] > li { display: flex; align-items: flex-start; gap: 0.5rem; }
+.page-content .ProseMirror ul[data-type="taskList"] > li > label { flex: none; user-select: none; margin-top: 0.22rem; }
+.page-content .ProseMirror ul[data-type="taskList"] > li > div { flex: 1; min-width: 0; }
+.page-content .ProseMirror ul[data-type="taskList"] > li[data-checked="true"] > div { color: var(--muted-foreground); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--muted-foreground) 60%, transparent); }
+.page-content .ProseMirror ul[data-type="taskList"] > li input[type="checkbox"] {
+  appearance: none; display: grid; place-content: center; width: 1rem; height: 1rem; margin: 0;
+  border: 1.5px solid var(--input); border-radius: 4px; background: var(--background); cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.page-content .ProseMirror ul[data-type="taskList"] > li input[type="checkbox"]:checked {
+  background: var(--brand); border-color: var(--brand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5'/%3E%3C/svg%3E");
+}
+
+.page-content .ProseMirror a:not([data-wikilink]) { color: var(--link); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--link) 35%, transparent); text-underline-offset: 3px; cursor: pointer; }
+.page-content .ProseMirror strong { font-weight: 650; }
+.page-content .ProseMirror mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2px; }
+.page-content .ProseMirror code {
+  font-family: var(--font-mono); font-size: 0.86em; background: var(--muted);
+  border-radius: 4px; padding: 0.15em 0.35em; color: var(--hl-keyword);
+}
+.page-content .ProseMirror blockquote { border-left: 3px solid var(--border); padding-left: 1rem; color: var(--muted-foreground); }
+.page-content .ProseMirror hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+.page-content .ProseMirror hr.ProseMirror-selectednode { border-top-color: var(--brand); }
+.page-content .ProseMirror img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 0.75rem auto; }
+.page-content .ProseMirror img.ProseMirror-selectednode { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Code blocks */
+.page-content .code-block { position: relative; margin: 1rem 0; border-radius: 0.75rem; background: var(--code-bg); border: 1px solid var(--code-border); }
+.page-content .code-block .code-head { display: flex; align-items: center; gap: 0.25rem; padding: 0.5rem 0.5rem 0 1rem; user-select: none; }
+.page-content .code-block .code-lang { font-family: var(--font-sans); font-size: 0.8125rem; color: var(--muted-foreground); }
+.page-content .code-block pre { margin: 0; padding: 0.375rem 1rem 1rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.65; }
+.page-content .code-block pre code { background: none; padding: 0; color: var(--foreground); font-size: inherit; }
+.hljs-keyword, .hljs-built_in, .hljs-selector-tag, .hljs-literal { color: var(--hl-keyword); }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-template-string { color: var(--hl-string); }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: var(--hl-number); }
+.hljs-comment, .hljs-quote { color: var(--hl-comment); font-style: italic; }
+.hljs-title, .hljs-section, .hljs-function .hljs-title { color: var(--hl-title); }
+.hljs-type, .hljs-class .hljs-title, .hljs-name, .hljs-tag { color: var(--hl-type); }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property { color: var(--hl-attr); }
+.hljs-meta, .hljs-deletion { color: var(--hl-meta); }
+
+/* Callouts */
+.page-content .callout { display: flex; gap: 0.75rem; padding: 1rem 1.25rem; border-radius: 0.75rem; margin: 1rem 0; border: 1px solid color-mix(in oklab, var(--callout-fg) 22%, transparent); }
+.page-content .callout[data-callout="note"] { background: var(--callout-note-bg); --callout-fg: var(--callout-note-fg); }
+.page-content .callout[data-callout="tip"] { background: var(--callout-tip-bg); --callout-fg: var(--callout-tip-fg); }
+.page-content .callout[data-callout="warning"] { background: var(--callout-warning-bg); --callout-fg: var(--callout-warning-fg); }
+.page-content .callout[data-callout="danger"] { background: var(--callout-danger-bg); --callout-fg: var(--callout-danger-fg); }
+.page-content .callout .callout-icon { color: var(--callout-fg); flex: none; align-self: flex-start; margin-top: 0.2rem; }
+.page-content .callout .callout-title { color: var(--callout-fg); }
+.page-content .callout .callout-body { flex: 1; min-width: 0; }
+.page-content .callout .callout-body > * + * { margin-top: 0.4rem; }
+
+/* Tables */
+.page-content .tableWrapper { overflow-x: auto; overscroll-behavior-x: contain; margin: 0.75rem 0; }
+.page-content .ProseMirror table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: 0.94rem; }
+.page-content .ProseMirror th, .page-content .ProseMirror td { border: 1px solid var(--border); padding: 0.4rem 0.65rem; vertical-align: top; text-align: left; min-width: 4rem; position: relative; }
+.page-content .ProseMirror th { background: var(--surface); font-weight: 600; }
+.page-content .ProseMirror .selectedCell::after { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--brand) 12%, transparent); pointer-events: none; }
+
+/* Page links and tags */
+.page-content .page-link {
+  display: inline-flex; align-items: baseline; gap: 0.2rem; color: var(--foreground); font-weight: 500; cursor: pointer;
+  text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--foreground) 25%, transparent); text-underline-offset: 3px;
+  border-radius: 3px; transition: background 0.12s;
+}
+.page-content .page-link svg { align-self: center; color: var(--muted-foreground); flex: none; }
+.page-content .page-link:hover { background: var(--accent); text-decoration-color: var(--foreground); }
+.page-content .page-link.missing { color: var(--muted-foreground); text-decoration-style: dashed; }
+.page-content .page-link.plain { cursor: default; text-decoration: none; }
+.page-content .ProseMirror-selectednode .page-link, .page-content .page-link.ProseMirror-selectednode { background: var(--brand-soft); }
+.page-content .hashtag { color: var(--tag); background: var(--tag-soft); border-radius: 4px; padding: 0 0.25rem; cursor: pointer; }
+
+/* Placeholders */
+.page-content .ProseMirror p.is-empty::before,
+.page-content .ProseMirror h1.is-empty::before,
+.page-content .ProseMirror h2.is-empty::before,
+.page-content .ProseMirror h3.is-empty::before {
+  content: attr(data-placeholder); float: left; height: 0; pointer-events: none; color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+}
+.page-content .ProseMirror-gapcursor::after { border-top-color: var(--foreground); }
+
+/* ───────────── More blocks ───────────── */
+
+/* Toggle */
+.page-content .toggle { margin: 0.5rem 0; }
+.page-content .toggle-head { display: flex; align-items: center; gap: 0.25rem; margin-left: -0.25rem; }
+.page-content .toggle-chevron { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 4px; color: var(--muted-foreground); flex: none; }
+.page-content .toggle-chevron:hover { background: var(--accent); color: var(--foreground); }
+.page-content .toggle-chevron svg { transition: transform 0.15s; }
+.page-content .toggle[data-open="true"] .toggle-chevron svg { transform: rotate(90deg); }
+.page-content .toggle-summary, .page-content .callout .callout-title { text-overflow: ellipsis; }
+.page-content .toggle-summary { flex: 1; min-width: 0; background: transparent; border: none; outline: none; font: inherit; font-weight: 600; color: var(--foreground); padding: 0.1rem 0; }
+.page-content .toggle-summary::placeholder { color: color-mix(in oklab, var(--muted-foreground) 70%, transparent); font-weight: 500; }
+.page-content .toggle-body { padding-left: 1.5rem; margin-top: 0.25rem; }
+.page-content .toggle-body > * + * { margin-top: 0.5rem; }
+.page-content .toggle[data-open="false"] .toggle-body { display: none; }
+
+/* Math */
+.page-content .math-block { margin: 0.75rem 0; border-radius: 8px; }
+.page-content .math-block .math-render { padding: 0.75rem 1rem; border-radius: 8px; text-align: center; overflow-x: auto; cursor: default; }
+.page-content .ProseMirror[contenteditable="true"] .math-block .math-render { cursor: pointer; }
+.page-content .ProseMirror[contenteditable="true"] .math-block .math-render:hover,
+.page-content .math-block.is-selected .math-render { background: var(--surface); }
+.page-content .math-block .math-render.is-empty { display: flex; justify-content: center; border: 1px dashed var(--border); }
+.page-content .math-editor { margin-top: 0.4rem; border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg); }
+.page-content .math-editor textarea { display: block; width: 100%; resize: vertical; border: none; outline: none; background: transparent; padding: 0.6rem 0.8rem; font-family: var(--font-mono); font-size: 0.85rem; color: var(--foreground); }
+.page-content .math-hint { display: block; padding: 0 0.8rem 0.4rem; font-size: 0.7rem; color: var(--muted-foreground); }
+.page-content .math-inline { position: relative; padding: 0 1px; border-radius: 3px; }
+.page-content .math-inline.is-selected { background: var(--brand-soft); }
+.page-content .math-inline-editor { position: absolute; left: 0; top: calc(100% + 4px); z-index: 30; }
+.page-content .math-inline-editor input { width: 16rem; border: 1px solid var(--border); border-radius: 6px; background: var(--popover); padding: 0.3rem 0.5rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--foreground); box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.2); outline: none; }
+
+/* Diagrams (Mermaid code blocks) */
+.page-content .code-block.is-diagram .diagram,
+.page-content .code-block.is-diagram .diagram-empty,
+.page-content .code-block.is-diagram .diagram-error { padding: 1rem; margin-top: 0.5rem; border-block: 1px solid var(--code-border); background: var(--background); }
+.page-content .code-block.is-diagram .diagram { display: flex; justify-content: center; overflow-x: auto; }
+.page-content .code-block.is-diagram .diagram svg { max-width: 100%; height: auto; }
+/* Obsidian: its Mermaid (11) is older than Quire's (12), whose "neo" look gives shapes a soft shadow; this adds the shadow. */
+.page-content .code-block.is-diagram .diagram svg .node .label-container { filter: drop-shadow(1px 2px 2px color-mix(in srgb, var(--foreground) 70%, transparent)); }
+.page-content .code-block.is-diagram .diagram-empty { font-size: 0.8rem; color: var(--muted-foreground); text-align: center; }
+.page-content .code-block.is-diagram .diagram-error { font-size: 0.8rem; color: var(--destructive); font-family: var(--font-mono); }
+.page-content .code-block.diagram-only { border: none; background: transparent; }
+.page-content .code-block.diagram-only pre, .page-content .code-block.diagram-only .code-head { display: none; }
+.page-content .code-block.diagram-only .diagram { border: none; margin: 0; padding: 0.5rem 0; }
+
+/* Video */
+.page-content .ProseMirror .media-video { display: block; max-width: 100%; border-radius: 8px; margin: 0.75rem auto; background: #000; }
+.page-content .ProseMirror .media-video.ProseMirror-selectednode { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Block handle */
+.page-content .block-handle { position: absolute; z-index: 20; display: flex; gap: 1px; animation: handle-in 0.12s ease-out; }
+.page-content .block-handle-btn { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 4px; color: color-mix(in oklab, var(--muted-foreground) 80%, transparent); }
+.page-content .block-handle-btn:hover, .page-content .block-handle-btn[aria-expanded="true"] { background: var(--accent); color: var(--foreground); }
+@keyframes handle-in { from { opacity: 0; } to { opacity: 1; } }
+/* Fingers: the grip alone, beside the block the caret is in, tall enough to press and drag (editor/block-handle.tsx). */
+.page-content .block-handle.touch { animation: none; }
+.page-content .block-handle.touch .block-handle-btn { height: 2.5rem; border-radius: 6px; color: color-mix(in oklab, var(--muted-foreground) 60%, transparent); -webkit-tap-highlight-color: transparent; }
+.page-content .block-handle.touch .block-handle-btn:active, .page-content .block-handle.touch.lifted .block-handle-btn { background: var(--accent); color: var(--foreground); }
+.page-content .ProseMirror .ProseMirror-selectednode:not(img):not(.media-video):not(.page-link):not(.math-inline) { border-radius: 6px; box-shadow: 0 0 0 2px color-mix(in oklab, var(--brand) 35%, transparent); }
+.page-content .block-drag-source { position: absolute; z-index: 10; pointer-events: none; border-radius: 6px; background: color-mix(in oklab, var(--brand) 8%, transparent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--brand) 25%, transparent); }
+.page-content .block-drop-line { position: absolute; z-index: 21; pointer-events: none; border-radius: 1px; background: var(--brand); }
+.page-content .block-drop-line::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--brand); background: var(--background); }
+html.block-dragging, html.block-dragging *, html.tree-dragging, html.tree-dragging *, html.list-dragging, html.list-dragging * { cursor: grabbing !important; -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none; }
+
+/*
+ * Styles for the editor's newer blocks: colours, columns, toggle headings,
+ * embeds, dates, media, cards and callout extras. Loaded with the editor
+ * (page-editor.tsx imports it), so pages without an editor don't carry it.
+ * The older blocks are styled in index.css.
+ */
+/* Text and background colours (Notion's palette). */
+:root { --text-gray: #787774; --bg-gray: #f1f1ef; --text-brown: #9f6b53; --bg-brown: #f4eeee; --text-orange: #d9730d; --bg-orange: #fbecdd; --text-yellow: #b88a1e; --bg-yellow: #fbf3db; --text-green: #448361; --bg-green: #edf3ec; --text-blue: #337ea9; --bg-blue: #e7f3f8; --text-purple: #9065b0; --bg-purple: #f4f0f9; --text-pink: #c14c8a; --bg-pink: #faeef4; --text-red: #d44c47; --bg-red: #fdebec; }
+.theme-dark .quire-editor-scope, .theme-dark.quire-editor-scope { --text-gray: #9b9b9b; --bg-gray: #2f2f2f; --text-brown: #ba856f; --bg-brown: #4a3228; --text-orange: #c77d48; --bg-orange: #5c3b23; --text-yellow: #ca984d; --bg-yellow: #564328; --text-green: #529e72; --bg-green: #243d30; --text-blue: #5e9bd6; --bg-blue: #143a4e; --text-purple: #a57be0; --bg-purple: #3c2d49; --text-pink: #d15796; --bg-pink: #4e2c3c; --text-red: #df5452; --bg-red: #522e2a; }
+.page-content span[data-color="gray"] { color: var(--text-gray); }
+.page-content .ProseMirror mark[data-color="gray"] { background: var(--bg-gray); }
+.page-content span[data-color="brown"] { color: var(--text-brown); }
+.page-content .ProseMirror mark[data-color="brown"] { background: var(--bg-brown); }
+.page-content span[data-color="orange"] { color: var(--text-orange); }
+.page-content .ProseMirror mark[data-color="orange"] { background: var(--bg-orange); }
+.page-content span[data-color="yellow"] { color: var(--text-yellow); }
+.page-content .ProseMirror mark[data-color="yellow"] { background: var(--bg-yellow); }
+.page-content span[data-color="green"] { color: var(--text-green); }
+.page-content .ProseMirror mark[data-color="green"] { background: var(--bg-green); }
+.page-content span[data-color="blue"] { color: var(--text-blue); }
+.page-content .ProseMirror mark[data-color="blue"] { background: var(--bg-blue); }
+.page-content span[data-color="purple"] { color: var(--text-purple); }
+.page-content .ProseMirror mark[data-color="purple"] { background: var(--bg-purple); }
+.page-content span[data-color="pink"] { color: var(--text-pink); }
+.page-content .ProseMirror mark[data-color="pink"] { background: var(--bg-pink); }
+.page-content span[data-color="red"] { color: var(--text-red); }
+.page-content .ProseMirror mark[data-color="red"] { background: var(--bg-red); }
+.page-content .ProseMirror u { text-underline-offset: 3px; }
+
+/* More callout kinds, titles and folding */
+.page-content .callout[data-callout="success"] { background: var(--callout-tip-bg); --callout-fg: var(--callout-tip-fg); }
+.page-content .callout[data-callout="question"] { background: var(--bg-purple); --callout-fg: var(--text-purple); }
+.page-content .callout[data-callout="example"] { background: var(--bg-pink); --callout-fg: var(--text-pink); }
+.page-content .callout[data-callout="quote"] { background: var(--surface); --callout-fg: var(--muted-foreground); border-color: var(--border); }
+.page-content .callout .callout-head { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.25rem; }
+.page-content .callout .callout-title::placeholder { color: color-mix(in oklab, var(--callout-fg) 60%, transparent); }
+.page-content .callout .callout-fold { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; flex: none; border-radius: 4px; color: var(--callout-fg); }
+.page-content .callout .callout-fold:hover { background: color-mix(in oklab, var(--callout-fg) 14%, transparent); }
+.page-content .callout .callout-fold svg { transition: transform 0.15s; }
+.page-content .callout[data-open="true"] .callout-fold svg { transform: rotate(90deg); }
+.page-content .callout[data-open="false"] .callout-body { display: none; }
+.page-content .callout[data-open="false"] .callout-head { margin-bottom: 0; }
+
+/* Toggle headings */
+.page-content .ProseMirror .toggle .toggle-title { display: flex; flex: 1; min-width: 0; margin: 0; font: inherit; letter-spacing: inherit; line-height: inherit; }
+.page-content .toggle[data-level="1"] .toggle-summary { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.page-content .toggle[data-level="2"] .toggle-summary { font-size: 1.375rem; font-weight: 650; letter-spacing: -0.015em; line-height: 1.35; }
+.page-content .toggle[data-level="3"] .toggle-summary { font-size: 1.125rem; font-weight: 650; line-height: 1.4; }
+.page-content .toggle[data-level="1"] { margin-top: 2rem; }
+.page-content .toggle[data-level="2"] { margin-top: 1.75rem; }
+.page-content .toggle[data-level="3"] { margin-top: 1.5rem; }
+.page-content .ProseMirror > .toggle:first-child, .page-content .ProseMirror > .react-renderer:first-child > .toggle { margin-top: 0; }
+
+/* Columns */
+.page-content .columns { display: flex; align-items: flex-start; gap: 2rem; margin: 0.75rem 0; }
+.page-content .columns > .column { flex: 1 1 0; min-width: 0; border-radius: 4px; }
+.page-content .columns > .column > * + * { margin-top: 0.5rem; }
+.page-content .columns > .column > :first-child { margin-top: 0; }
+.page-content .ProseMirror[contenteditable="true"] .columns:hover > .column,
+.page-content .ProseMirror[contenteditable="true"] .columns:focus-within > .column { outline: 1px dashed var(--border); outline-offset: 0.375rem; }
+@media (max-width: 640px) {
+  .page-content .columns { flex-direction: column; gap: 0.5rem; }
+  .page-content .columns > .column { flex: none; width: 100%; }
+}
+
+/* Table of contents */
+.page-content .toc { margin: 0.75rem 0; }
+.page-content .toc nav { display: grid; }
+.page-content .toc-item { display: block; width: 100%; text-align: left; padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.9375rem; color: var(--muted-foreground); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--muted-foreground) 30%, transparent); text-underline-offset: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.page-content .toc-item:hover { background: var(--accent); color: var(--foreground); }
+.page-content .toc-empty { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border: 1px dashed var(--border); border-radius: 8px; font-size: 0.875rem; color: var(--muted-foreground); }
+
+/* Embedded pages and inline databases */
+.page-content .embed { margin: 0.75rem 0; border: 1px solid var(--border); border-radius: 0.75rem; }
+.page-content .embed-head { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.5rem 0.4rem 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.8125rem; color: var(--muted-foreground); user-select: none; }
+.page-content .embed-head > svg { flex: none; }
+.page-content .embed-title { flex: 1; min-width: 0; text-align: left; font-weight: 500; color: var(--foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.page-content button.embed-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+.page-content .embed-open { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; flex: none; border-radius: 4px; }
+.page-content .embed-open:hover { background: var(--accent); color: var(--foreground); }
+.page-content .embed-body { padding: 0.75rem 1rem; min-width: 0; }
+.page-content .embed-note { padding: 0.75rem 1rem; font-size: 0.875rem; color: var(--muted-foreground); }
+.page-content .embed-body .embed-note { padding: 0; }
+.page-content .embed.is-plain .embed-head, .page-content .embed-head:last-child { border-bottom: none; }
+.page-content .embed .page-content .ProseMirror { padding-bottom: 0; }
+
+/* Dates */
+.page-content .date-chip { position: relative; display: inline-block; padding: 0 0.3rem; border-radius: 4px; background: var(--muted); font-size: 0.92em; white-space: nowrap; cursor: default; }
+.page-content .date-chip::before { content: "@"; opacity: 0.45; }
+.page-content .ProseMirror[contenteditable="true"] .date-chip { cursor: pointer; }
+.page-content .date-chip.ProseMirror-selectednode { background: var(--brand-soft); box-shadow: none; }
+.page-content .date-chip input { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; padding: 0; border: none; opacity: 0; pointer-events: none; }
+
+/* Pictures with a caption and a resize grip; audio */
+.page-content .ProseMirror .media-image { position: relative; width: fit-content; max-width: 100%; margin: 0.75rem auto; }
+.page-content .ProseMirror .media-image img { margin: 0; }
+.page-content .ProseMirror .media-image.ProseMirror-selectednode { box-shadow: none; }
+.page-content .ProseMirror .media-image.ProseMirror-selectednode img { outline: 2px solid var(--brand); outline-offset: 2px; }
+.page-content .media-resize { position: absolute; top: 0.5rem; right: 0; bottom: 0.5rem; width: 1rem; cursor: ew-resize; opacity: 0; transition: opacity 0.12s; touch-action: none; }
+.page-content .media-resize::after { content: ""; position: absolute; top: 50%; right: 5px; width: 5px; height: min(3rem, 60%); transform: translateY(-50%); border-radius: 3px; background: rgb(0 0 0 / 0.6); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.75); }
+.page-content .media-image.has-caption .media-resize { bottom: 2rem; }
+.page-content .ProseMirror[contenteditable="true"] .media-image:hover .media-resize, .page-content .media-image.is-resizing .media-resize { opacity: 1; }
+.page-content .ProseMirror[contenteditable="false"] .media-resize { display: none; }
+.page-content .media-caption { display: block; width: 100%; min-width: 12rem; margin-top: 0.375rem; padding: 0; border: none; outline: none; background: transparent; text-align: center; font: inherit; font-size: 0.8125rem; line-height: 1.4; color: var(--muted-foreground); resize: none; overflow: hidden; overflow-wrap: anywhere; }
+/* A picture set to one side: ![alt|left](…) or ![alt|right](…). */
+.page-content .ProseMirror .media-image[data-align="left"] { margin-left: 0; margin-right: auto; }
+.page-content .ProseMirror .media-image[data-align="right"] { margin-left: auto; margin-right: 0; }
+.page-content .media-image[data-align="left"] .media-caption { text-align: left; }
+.page-content .media-image[data-align="right"] .media-caption { text-align: right; }
+.page-content img[data-align="left"] { margin-left: 0; margin-right: auto; }
+.page-content img[data-align="right"] { margin-left: auto; margin-right: 0; }
+.page-content .media-image:not(.has-caption):not(.ProseMirror-selectednode):not(:focus-within) .media-caption,
+.page-content .ProseMirror[contenteditable="false"] .media-image:not(.has-caption) .media-caption { display: none; }
+.page-content .ProseMirror .media-audio { display: block; width: 100%; max-width: 34rem; margin: 0.75rem 0; }
+.page-content .ProseMirror .media-audio.ProseMirror-selectednode { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 9999px; box-shadow: none; }
+
+/* A line that is only a link: page rows, file cards, bookmarks */
+.page-content .ProseMirror p.page-row { display: flex; }
+.page-content .ProseMirror p.page-row .page-link { display: flex; flex: 1; align-items: center; gap: 0.5rem; min-width: 0; margin: 0 -0.375rem; padding: 0.25rem 0.375rem; border-radius: 6px; text-decoration: none; font-weight: 500; }
+.page-content .ProseMirror p.page-row .page-link svg { width: 1.1em; height: 1.1em; }
+.page-content .ProseMirror p.page-row .page-link:hover { background: var(--accent); }
+.page-content .ProseMirror p.file-card,
+.page-content .ProseMirror p.bookmark,
+.page-content .ProseMirror p.bookmark-pending { position: relative; min-height: 2.75rem; padding: 0.55rem 4rem 0.55rem 2.6rem; border: 1px solid var(--border); border-radius: 0.625rem; cursor: pointer; }
+.page-content .ProseMirror p.file-card:hover, .page-content .ProseMirror p.bookmark:hover { background: var(--surface); }
+.page-content .ProseMirror p.file-card::before,
+.page-content .ProseMirror p.bookmark::before,
+.page-content .ProseMirror p.bookmark-pending::after { content: ""; position: absolute; left: 0.8rem; top: 0.75rem; width: 1.2rem; height: 1.2rem; background: var(--muted-foreground); -webkit-mask: var(--card-icon) center / contain no-repeat; mask: var(--card-icon) center / contain no-repeat; }
+.page-content .ProseMirror p.file-card { --card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3C/svg%3E"); }
+.page-content .ProseMirror p.bookmark, .page-content .ProseMirror p.bookmark-pending { --card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E"); }
+.page-content .ProseMirror p.file-card a,
+.page-content .ProseMirror p.bookmark a { color: var(--foreground); font-weight: 500; text-decoration: none; cursor: text; }
+.page-content .ProseMirror[contenteditable="false"] p.file-card a, .page-content .ProseMirror[contenteditable="false"] p.bookmark a { cursor: pointer; }
+.page-content .ProseMirror p.file-card::after { content: attr(data-ext); position: absolute; right: 0.75rem; top: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: var(--muted); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.4; color: var(--muted-foreground); }
+.page-content .ProseMirror p.bookmark { padding-right: 0.85rem; }
+.page-content .ProseMirror p.bookmark a { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.page-content .ProseMirror p.bookmark::after { content: attr(data-url); display: block; font-size: 0.8125rem; line-height: 1.4; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.page-content .ProseMirror p.bookmark-pending { border-style: dashed; border-color: var(--input); cursor: text; padding-right: 0.85rem; }
+.page-content .ProseMirror p.bookmark-pending.is-empty::before { content: attr(data-hint); }
+/* A bookmark whose page the server has read: description, site and picture under the title */
+.page-content .ProseMirror p.bookmark.has-details { padding-left: 0.85rem; }
+.page-content .ProseMirror p.bookmark.has-details::before, .page-content .ProseMirror p.bookmark.has-details::after { content: none; }
+.page-content .ProseMirror p.bookmark.has-image { min-height: 6.25rem; padding-right: 9.6rem; }
+/* ProseMirror ends a line with a break after a widget; here it would be an empty row. */
+.page-content .ProseMirror p.bookmark.has-details > :is(br.ProseMirror-trailingBreak, img.ProseMirror-separator) { display: none !important; }
+.page-content .bookmark-details { display: block; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.page-content .bookmark-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-top: 0.1rem; font-size: 0.8125rem; line-height: 1.45; color: var(--muted-foreground); }
+.page-content .bookmark-site { display: flex; align-items: center; gap: 0.4rem; min-width: 0; margin-top: 0.3rem; font-size: 0.75rem; line-height: 1.4; color: var(--muted-foreground); }
+.page-content .bookmark-site span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.page-content .ProseMirror .bookmark-icon { flex: none; width: 1rem; height: 1rem; margin: 0; border-radius: 3px; object-fit: contain; }
+.page-content .ProseMirror .bookmark-image { position: absolute; top: 0; right: 0; width: 8.75rem; height: 100%; margin: 0; border-left: 1px solid var(--border); border-radius: 0 calc(0.625rem - 1px) calc(0.625rem - 1px) 0; object-fit: cover; }
+@media (max-width: 30rem) {
+  .page-content .ProseMirror p.bookmark.has-image { padding-right: 5.6rem; }
+  .page-content .ProseMirror .bookmark-image { width: 4.75rem; }
+}
+
+/* An embed: the other site's player in a frame, its title underneath */
+.page-content .ProseMirror p.embed-card { margin: 0.75rem 0; }
+.page-content .embed-frame { display: block; width: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: 0.625rem; background: var(--muted); }
+.page-content .embed-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.page-content .ProseMirror p.embed-card a { display: block; margin-top: 0.3rem; overflow: hidden; font-size: 0.8125rem; color: var(--muted-foreground); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; cursor: text; }
+.page-content .ProseMirror[contenteditable="false"] p.embed-card a { cursor: pointer; }
+.page-content .ProseMirror p.bookmark-pending.is-embed { --card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z'/%3E%3Cpath d='M12 17v4'/%3E%3Cpath d='M8 21h8'/%3E%3Crect x='2' y='3' width='20' height='14' rx='2'/%3E%3C/svg%3E"); }
+
+/* An attached PDF with its pages showing */
+.page-content .ProseMirror .media-pdf { margin: 0.75rem 0; overflow: hidden; border: 1px solid var(--border); border-radius: 0.625rem; }
+.page-content .media-pdf figcaption { display: flex; align-items: center; gap: 0.75rem; margin: 0; padding: 0.45rem 0.8rem; font-size: 0.875rem; line-height: 1.5; text-align: left; color: var(--foreground); }
+.page-content .media-pdf-name { flex: 1; min-width: 0; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.page-content .ProseMirror .media-pdf figcaption a { flex: none; font-size: 0.8125rem; color: var(--muted-foreground); text-decoration: none; }
+.page-content .ProseMirror .media-pdf figcaption a:hover { color: var(--foreground); }
+.page-content .media-pdf iframe { display: block; width: 100%; height: min(72vh, 46rem); border: 0; border-top: 1px solid var(--border); background: #fff; }
+/* Obsidian: the PDF's pages drawn with PDF.js (editor/render.ts), in a box the size of Quire's viewer. */
+.page-content .media-pdf-pages { display: flex; flex-direction: column; align-items: center; gap: 12px; height: min(72vh, 46rem); overflow-y: auto; padding: 12px; border-top: 1px solid var(--border); background: var(--muted); }
+.page-content .media-pdf-pages canvas { flex: none; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); }
+.page-content .media-pdf-pages.is-error { justify-content: center; font-size: 0.875rem; color: var(--muted-foreground); }
+.page-content .ProseMirror .media-pdf.ProseMirror-selectednode { outline: 2px solid var(--brand); outline-offset: 2px; box-shadow: none; }
+
+/* Blocks without a cursor of their own are only ringed while the editor has focus. */
+.page-content .ProseMirror:not(.ProseMirror-focused) :is(.toc, .embed).ProseMirror-selectednode,
+.page-content .ProseMirror:not(.ProseMirror-focused) .ProseMirror-selectednode:has(> .toc, > .embed) { box-shadow: none; }
+.page-content .toc-item { padding-left: 0.5rem; }

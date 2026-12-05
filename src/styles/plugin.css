@@ -1,0 +1,1155 @@
+/* Quire sidebar, tasks and database views. Uses Obsidian's theme variables so
+   it follows light, dark and community themes. */
+
+.quire-muted {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.quire-modal-body {
+	white-space: pre-wrap;
+}
+
+/* --- Sidebar --- */
+
+.quire-sidebar {
+	display: flex;
+	flex-direction: column;
+	padding: 0 !important;
+}
+
+/* Sizes follow Quire's sidebar: 14px text on 32px rows, 16px icons, and a
+   40px space switcher. Spacing separates the parts, without divider lines. */
+.quire-sidebar {
+	--quire-sidebar-text: 14px;
+	--quire-sidebar-row: 32px;
+}
+
+.quire-header {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: var(--size-4-3) var(--size-4-2) var(--size-4-1);
+}
+
+.quire-space-picker {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex: 1;
+	min-width: 0;
+	height: 40px;
+	padding: 0 var(--size-4-2);
+	border-radius: var(--radius-m);
+	cursor: pointer;
+}
+
+.quire-space-picker:hover {
+	background: var(--background-modifier-hover);
+}
+
+.quire-avatar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 26px;
+	height: 26px;
+	border-radius: 6px;
+	color: #fff;
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: 0.025em;
+}
+
+.quire-avatar svg {
+	width: 15px;
+	height: 15px;
+}
+
+.quire-space-label {
+	min-width: 0;
+	flex: 1;
+}
+
+.quire-space-name {
+	font-size: 15px;
+	font-weight: 600;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.quire-chevron,
+.quire-actions {
+	display: flex;
+	align-items: center;
+	color: var(--text-muted);
+}
+
+.quire-chevron svg {
+	width: 16px;
+	height: 16px;
+}
+
+.quire-tree {
+	flex: 1;
+	overflow-y: auto;
+	padding: var(--size-4-2) var(--size-4-2) var(--size-4-4);
+}
+
+.quire-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: var(--quire-sidebar-row);
+	margin-bottom: 1px;
+	padding: 0 var(--size-4-2);
+	border-radius: var(--radius-m);
+	cursor: pointer;
+	color: var(--nav-item-color);
+	font-size: var(--quire-sidebar-text);
+}
+
+.quire-row:hover {
+	background: var(--nav-item-background-hover);
+	color: var(--nav-item-color-hover);
+}
+
+.quire-row.is-active {
+	background: var(--nav-item-background-active);
+	color: var(--nav-item-color-active);
+	font-weight: var(--font-medium, 500);
+}
+
+.quire-row > .quire-icon svg {
+	width: 16px;
+	height: 16px;
+}
+
+/* The chevron, or the dot of a page without sub-pages, in a 24px box. */
+.quire-chevron-toggle {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	flex: none;
+	border-radius: var(--radius-s);
+	color: var(--text-faint);
+}
+
+.quire-icon {
+	display: flex;
+	flex: none;
+	color: var(--text-muted);
+}
+
+.quire-icon svg,
+.quire-chevron-toggle svg {
+	width: 14px;
+	height: 14px;
+}
+
+.quire-title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.quire-warn {
+	color: var(--text-warning);
+}
+
+.quire-add {
+	color: var(--text-faint);
+	margin-top: var(--size-4-1);
+}
+
+.quire-empty {
+	padding: var(--size-4-4);
+	text-align: center;
+	color: var(--text-muted);
+}
+
+.quire-footer {
+	padding: var(--size-4-2) var(--size-4-4);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-faint);
+}
+
+.quire-conflicts {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+	margin-bottom: var(--size-4-1);
+	color: var(--text-warning);
+	cursor: pointer;
+}
+
+/* --- Dates and formulas in pages --- */
+
+.quire-date,
+.quire-date-src {
+	padding: 0 5px;
+	border-radius: var(--radius-s);
+	background: var(--background-modifier-hover);
+	color: var(--text-accent);
+	font-size: 0.9em;
+	white-space: nowrap;
+}
+
+.quire-date.is-overdue {
+	color: var(--text-error);
+}
+
+.quire-formula {
+	padding: 0 4px;
+	border-radius: var(--radius-s);
+	background: var(--background-secondary-alt);
+	font-variant-numeric: tabular-nums;
+}
+
+.quire-formula.is-error {
+	color: var(--text-error);
+}
+
+/* --- Tasks --- */
+
+.quire-task-group {
+	margin-bottom: var(--size-4-4);
+}
+
+.quire-task-page {
+	font-weight: 600;
+	margin-bottom: var(--size-4-1);
+	cursor: pointer;
+}
+
+.quire-task-page:hover {
+	color: var(--text-accent);
+}
+
+.quire-task {
+	display: flex;
+	align-items: baseline;
+	gap: var(--size-4-2);
+	padding: 2px 0;
+}
+
+.quire-task-text {
+	flex: 1;
+	cursor: pointer;
+}
+
+/* --- Sidebar: nav, hover actions, drag and drop --- */
+
+.quire-nav {
+	padding: var(--size-4-1) var(--size-4-2) 0;
+}
+
+.quire-group-label {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--size-4-1) var(--size-4-2);
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.quire-group-label .clickable-icon {
+	padding: 2px;
+}
+
+/* Quire's "Pages" heading: small, in sentence case. */
+.quire-sidebar .quire-group-label {
+	height: 32px;
+	padding: 0 var(--size-4-1) 0 var(--size-4-2);
+	color: var(--text-muted);
+	font-size: 12px;
+	font-weight: var(--font-medium, 500);
+	text-transform: none;
+	letter-spacing: normal;
+}
+
+/* A page row: chevron or dot, an icon for databases, then the title. */
+.quire-page {
+	position: relative;
+	gap: 6px;
+	padding-right: var(--size-4-1);
+}
+
+.quire-page > .quire-icon svg {
+	width: 14px;
+	height: 14px;
+}
+
+.quire-page.is-virtual .quire-title {
+	color: var(--text-faint);
+}
+
+.quire-dot {
+	width: 4px;
+	height: 4px;
+	margin: auto;
+	border-radius: 50%;
+	background: var(--text-faint);
+	opacity: 0.6;
+}
+
+.quire-row-actions {
+	display: none;
+	margin-left: auto;
+	gap: 2px;
+}
+
+.quire-row-actions .clickable-icon {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+}
+
+.quire-page:hover .quire-row-actions {
+	display: flex;
+}
+
+.quire-page.is-dragging {
+	opacity: 0.4;
+}
+
+.quire-page.drop-before {
+	box-shadow: inset 0 2px 0 var(--interactive-accent);
+}
+
+.quire-page.drop-after {
+	box-shadow: inset 0 -2px 0 var(--interactive-accent);
+}
+
+.quire-page.drop-inside {
+	background: var(--background-modifier-active-hover);
+	outline: 1px solid var(--interactive-accent);
+}
+
+.quire-empty-pages {
+	padding: var(--size-4-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+/* --- Home and space overview --- */
+
+.quire-overview-inner {
+	max-width: 52rem;
+	margin: 0 auto;
+	padding: var(--size-4-6) var(--size-4-4);
+}
+
+.quire-overview-head {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--size-4-3);
+	margin-bottom: var(--size-4-4);
+}
+
+.quire-overview-head h1 {
+	margin: 0;
+}
+
+.quire-overview-title {
+	flex: 1;
+	min-width: 12rem;
+}
+
+.quire-overview-head .quire-actions {
+	gap: var(--size-4-2);
+}
+
+.quire-overview-head button {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+}
+
+.quire-section-heading {
+	margin-top: var(--size-4-6);
+}
+
+.quire-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+	gap: var(--size-4-3);
+}
+
+.quire-card {
+	padding: var(--size-4-3);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background: var(--background-primary);
+	cursor: pointer;
+}
+
+.quire-card:hover {
+	border-color: var(--interactive-accent);
+}
+
+.quire-card-head {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+}
+
+.quire-card-title {
+	font-weight: 600;
+}
+
+.quire-card-desc {
+	margin-top: var(--size-4-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.quire-card-new {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--size-4-2);
+	border-style: dashed;
+	color: var(--text-muted);
+}
+
+.quire-recent-row {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+	padding: var(--size-4-2);
+	border-radius: var(--radius-s);
+	cursor: pointer;
+}
+
+.quire-recent-row:hover {
+	background: var(--background-modifier-hover);
+}
+
+.quire-recent-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.quire-recent-title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.quire-recent-time {
+	flex: none;
+}
+
+.quire-badge {
+	flex: none;
+	padding: 0 6px;
+	border-radius: var(--radius-s);
+	background: var(--background-modifier-hover);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.quire-missing .quire-recent-title {
+	color: var(--text-muted);
+	text-decoration: underline dashed;
+}
+
+/* --- Page info panel --- */
+
+.quire-panel-section {
+	margin-bottom: var(--size-4-4);
+}
+
+.quire-panel-link {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+	padding: 2px var(--size-4-2);
+	border-radius: var(--radius-s);
+	cursor: pointer;
+	font-size: var(--font-ui-small);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.quire-panel-link:hover {
+	background: var(--background-modifier-hover);
+}
+
+.quire-panel-link.is-missing {
+	color: var(--text-faint);
+	text-decoration: underline dashed;
+}
+
+/* --- Search --- */
+
+.quire-search-item {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-3);
+}
+
+.quire-search-text {
+	min-width: 0;
+}
+
+/* --- Pages marked "width: full" --- */
+
+.quire-full-width .markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer,
+.quire-full-width .markdown-preview-view.is-readable-line-width .markdown-preview-sizer {
+	max-width: none;
+}
+
+/* --- Page history --- */
+
+.quire-history-modal {
+	width: min(90vw, 1000px);
+}
+
+.quire-history {
+	display: grid;
+	grid-template-columns: 15rem 1fr;
+	gap: var(--size-4-3);
+	height: min(70vh, 640px);
+}
+
+.quire-history-list {
+	overflow-y: auto;
+	border-right: 1px solid var(--background-modifier-border);
+	padding-right: var(--size-4-2);
+}
+
+.quire-history-row {
+	padding: var(--size-4-2);
+	border-radius: var(--radius-s);
+	cursor: pointer;
+	font-size: var(--font-ui-small);
+}
+
+.quire-history-row:hover {
+	background: var(--background-modifier-hover);
+}
+
+.quire-history-row.is-active {
+	background: var(--background-modifier-active-hover);
+}
+
+.quire-history-preview {
+	overflow-y: auto;
+	min-width: 0;
+}
+
+.quire-history-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	position: sticky;
+	top: 0;
+	padding-bottom: var(--size-4-2);
+	background: var(--modal-background);
+}
+
+@media (max-width: 700px) {
+	.quire-history {
+		grid-template-columns: 1fr;
+		height: auto;
+	}
+	.quire-history-list {
+		max-height: 30vh;
+		border-right: none;
+	}
+}
+
+.quire-inline-icon {
+	display: inline-flex;
+	margin-right: var(--size-4-2);
+	vertical-align: middle;
+}
+
+/* --- Space settings --- */
+
+.quire-space-preview {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-3);
+	margin-bottom: var(--size-4-3);
+}
+
+.quire-space-preview .quire-avatar svg {
+	width: 22px;
+	height: 22px;
+}
+
+.quire-swatches {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-right: var(--size-4-2);
+}
+
+.quire-swatch {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+/* --- Calendar --- */
+
+.quire-calendar {
+	padding: var(--size-4-4);
+}
+
+.quire-calendar-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--size-4-2);
+	margin-bottom: var(--size-4-3);
+}
+
+.quire-calendar-bar h2 {
+	margin: 0;
+}
+
+.quire-calendar-bar .quire-actions {
+	gap: var(--size-4-1);
+}
+
+.quire-calendar-grid {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	border-top: 1px solid var(--background-modifier-border);
+	border-left: 1px solid var(--background-modifier-border);
+}
+
+.quire-calendar-head {
+	padding: var(--size-4-1) var(--size-4-2);
+	border-right: 1px solid var(--background-modifier-border);
+	border-bottom: 1px solid var(--background-modifier-border);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.quire-calendar-day {
+	min-height: 6.5rem;
+	padding: var(--size-4-1);
+	border-right: 1px solid var(--background-modifier-border);
+	border-bottom: 1px solid var(--background-modifier-border);
+	overflow: hidden;
+}
+
+.quire-calendar-day.is-other-month {
+	background: var(--background-secondary);
+	color: var(--text-faint);
+}
+
+.quire-calendar-date {
+	font-size: var(--font-ui-smaller);
+	margin-bottom: 2px;
+}
+
+.quire-calendar-day.is-today .quire-calendar-date {
+	display: inline-block;
+	padding: 0 6px;
+	border-radius: 10px;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.quire-calendar-event {
+	margin-bottom: 2px;
+	padding: 1px 4px;
+	border-left: 3px solid var(--interactive-accent);
+	border-radius: 3px;
+	background: var(--background-modifier-hover);
+	font-size: var(--font-ui-smaller);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	cursor: pointer;
+}
+
+.quire-calendar-event.is-done {
+	text-decoration: line-through;
+	color: var(--text-faint);
+}
+
+/* --- Bookmarks and embeds --- */
+
+.quire-bookmark {
+	display: flex;
+	margin: var(--size-4-2) 0;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	overflow: hidden;
+	color: inherit !important;
+	text-decoration: none !important;
+}
+
+.quire-bookmark:hover {
+	background: var(--background-modifier-hover);
+}
+
+.quire-bookmark-text {
+	flex: 1;
+	min-width: 0;
+	padding: var(--size-4-3);
+}
+
+.quire-bookmark-title {
+	font-weight: 600;
+}
+
+.quire-bookmark-desc {
+	margin-top: 2px;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.quire-bookmark-site {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+	margin-top: var(--size-4-2);
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+}
+
+.quire-bookmark-site img {
+	width: 14px;
+	height: 14px;
+}
+
+.quire-bookmark-image {
+	width: 10rem;
+	object-fit: cover;
+	flex: none;
+}
+
+@media (max-width: 600px) {
+	.quire-bookmark-image {
+		display: none;
+	}
+}
+
+.quire-embed {
+	margin: var(--size-4-2) 0;
+}
+
+.quire-embed iframe {
+	width: 100%;
+	border: none;
+	border-radius: var(--radius-m);
+	background: var(--background-secondary);
+}
+
+.quire-embed-caption {
+	font-size: var(--font-ui-smaller);
+}
+
+.quire-calendar-status {
+	margin-bottom: var(--size-4-2);
+}
+
+/* --- Home: arranging spaces --- */
+
+.quire-home-hint {
+	margin: calc(-1 * var(--size-4-2)) 0 var(--size-4-3);
+}
+
+.quire-section-head {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+	margin-top: var(--size-4-6);
+	margin-bottom: var(--size-4-2);
+}
+
+.quire-section-head .quire-section-heading {
+	margin: 0;
+	cursor: text;
+}
+
+.quire-section-head .quire-actions {
+	opacity: 0;
+	transition: opacity 0.1s;
+}
+
+.quire-section-head:hover .quire-actions,
+.quire-section-head:focus-within .quire-actions {
+	opacity: 1;
+}
+
+.quire-section-head .clickable-icon.is-disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+.quire-section-input {
+	font-size: var(--h3-size);
+	font-weight: var(--h3-weight);
+	min-width: 16rem;
+}
+
+.quire-space-card.is-dragging {
+	opacity: 0.4;
+}
+
+.quire-space-card.drop-before {
+	box-shadow: -3px 0 0 var(--interactive-accent);
+}
+
+.quire-space-card.drop-after {
+	box-shadow: 3px 0 0 var(--interactive-accent);
+}
+
+.quire-cards.is-drop-target {
+	outline: 2px dashed var(--background-modifier-border-hover);
+	outline-offset: 4px;
+	border-radius: var(--radius-m);
+}
+
+.quire-card-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-style: dashed;
+	color: var(--text-faint);
+	cursor: default;
+}
+
+.quire-add-section {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+	margin-top: var(--size-4-4);
+}
+
+@media (hover: none) {
+	.quire-section-head .quire-actions {
+		opacity: 1;
+	}
+}
+
+/* --- "/" block menu --- */
+
+.quire-slash-item {
+	display: block !important;
+}
+
+.quire-slash-group {
+	margin: var(--size-4-2) 0 var(--size-4-1);
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.quire-slash-row {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-3);
+	padding: 4px var(--size-4-2);
+	border-radius: var(--radius-s);
+}
+
+/* Highlight the chosen block's row only, not the group label above it. */
+.suggestion-item.quire-slash-item {
+	padding: 0 var(--size-4-1) !important;
+}
+
+.suggestion-item.quire-slash-item.is-selected {
+	background: transparent;
+}
+
+.suggestion-item.quire-slash-item.is-selected .quire-slash-row {
+	background: var(--background-modifier-hover);
+}
+
+.quire-slash-group {
+	padding: 0 var(--size-4-2);
+}
+
+.quire-slash-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 32px;
+	height: 32px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	background: var(--background-primary);
+}
+
+.quire-slash-title {
+	font-size: var(--font-ui-small);
+}
+
+.quire-slash-desc {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+/* --- [TOC] --- */
+
+.quire-toc {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: var(--size-4-2) 0;
+	padding: var(--size-4-2) var(--size-4-3);
+	border-left: 2px solid var(--background-modifier-border);
+}
+
+/* --- Space switcher drop-down, as in Quire --- */
+
+.quire-space-menu {
+	position: fixed;
+	z-index: var(--layer-menu);
+	max-width: min(22rem, calc(100vw - 16px));
+	overflow-y: auto;
+	padding: var(--size-4-1);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	background: var(--background-primary);
+	box-shadow: var(--shadow-s);
+	font-size: var(--font-ui-small);
+}
+
+.quire-space-menu-heading {
+	padding: var(--size-4-2) var(--size-4-2) var(--size-4-1);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	font-weight: 500;
+}
+
+.quire-space-menu-item {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+	padding: 6px var(--size-4-2);
+	border-radius: var(--radius-s);
+	cursor: pointer;
+	outline: none;
+}
+
+.quire-space-menu-item:focus,
+.quire-space-menu-item:hover {
+	background: var(--background-modifier-hover);
+}
+
+/* Destructive actions, such as deleting a space, in Obsidian's warning colour. */
+.quire-space-menu-item.is-warning {
+	color: var(--text-error);
+}
+
+.quire-space-menu-item .quire-avatar {
+	border-radius: 5px;
+	font-size: 8px;
+}
+
+.quire-space-menu-item .quire-avatar svg {
+	width: 12px;
+	height: 12px;
+}
+
+.quire-space-menu-icon {
+	display: flex;
+	width: 20px;
+	justify-content: center;
+	color: var(--text-muted);
+}
+
+.quire-space-menu-icon svg,
+.quire-space-menu-check svg {
+	width: 16px;
+	height: 16px;
+}
+
+.quire-space-menu-label {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.quire-space-menu-check {
+	display: flex;
+	margin-left: auto;
+	color: var(--text-normal);
+}
+
+.quire-space-menu-separator {
+	height: 1px;
+	margin: var(--size-4-1) calc(-1 * var(--size-4-1));
+	background: var(--background-modifier-border);
+}
+
+/* --- Graph --- */
+
+.quire-graph {
+	display: flex;
+	flex-direction: column;
+	padding: 0 !important;
+	overflow: hidden !important;
+}
+
+.quire-graph-header {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+	padding: var(--size-4-2) var(--size-4-3);
+	font-size: var(--font-ui-small);
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.quire-graph-title {
+	font-weight: 500;
+}
+
+.quire-graph-count {
+	margin-left: var(--size-4-2);
+	font-size: var(--font-ui-smaller);
+}
+
+.quire-graph-canvas {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+}
+
+.quire-graph-canvas canvas {
+	position: absolute;
+	inset: 0;
+	cursor: grab;
+}
+
+.quire-graph-legend {
+	position: absolute;
+	left: var(--size-4-3);
+	bottom: var(--size-4-3);
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-1) var(--size-4-3);
+	max-width: 70%;
+	padding: var(--size-4-2) var(--size-4-3);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-l);
+	background: color-mix(in srgb, var(--background-primary) 85%, transparent);
+	backdrop-filter: blur(6px);
+	font-size: var(--font-ui-smaller);
+}
+
+.quire-graph-legend-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.quire-graph-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+}
+
+.quire-graph-dot.is-top {
+	background: var(--text-muted);
+}
+
+.quire-graph-fit {
+	position: absolute;
+	right: var(--size-4-3);
+	bottom: var(--size-4-3);
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+}
+
+/* --- Toggles (<details>) in reading view --- */
+
+.quire-toggle-hidden {
+	display: none;
+}
+
+.quire-toggle {
+	margin: var(--size-4-1) 0;
+}
+
+.quire-toggle > summary {
+	cursor: pointer;
+}
+
+.quire-toggle > summary > :is(h1, h2, h3, h4, h5, h6) {
+	display: inline;
+	margin: 0;
+}
+
+.quire-toggle-body {
+	padding-left: 1.4em;
+}
+
+/* --- Settings page --- */
+
+.quire-changelog {
+	padding: var(--size-4-2) 0;
+}
+
+.quire-changelog details {
+	margin: var(--size-4-2) 0;
+}
+
+.quire-changelog summary {
+	cursor: pointer;
+}
+
+.quire-changelog-version {
+	font-weight: 600;
+}
+
+.quire-changelog ul {
+	margin: var(--size-4-2) 0;
+	padding-left: 1.4em;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.quire-changelog li {
+	margin-bottom: 4px;
+}
+
+.quire-avatar.is-hidden {
+	display: none;
+}
+
+/* Quire's block editor: the page lays out its own margins (src/editor/block-page.tsx),
+   so the view's usual padding is left off, as for Obsidian's own notes. */
+.workspace-leaf-content[data-type="quire-blocks"] .view-content {
+	padding: 0;
+}
+
+/* A button in a notice from the block editor, like "Undo" after deleting a database row. */
+.quire-notice-action {
+	margin-inline-start: var(--size-4-2);
+}

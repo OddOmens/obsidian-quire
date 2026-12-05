@@ -1,0 +1,65 @@
+# Builds the plugin and makes a draft GitHub release whenever a version tag is pushed.
+#
+# Obsidian installs a plugin from the release whose tag matches `version` in
+# manifest.json exactly (no "v" in front), using the main.js, manifest.json and
+# styles.css attached to it. To release:
+#   1. bump `version` in manifest.json and package.json, and add it to versions.json
+#   2. commit, then `git tag 2026.11.2 && git push origin 2026.11.2`
+#   3. check the draft release on GitHub, then publish it
+name: Release
+
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions are pinned to exact commits, so a changed tag upstream can't
+      # alter what runs here with permission to write releases.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+          cache: npm
+
+      # Stop early if the tag and the manifest disagree, since Obsidian would
+      # then fail to find the release for the version it was told about.
+      - name: Check the tag matches the plugin version
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          manifest_version=$(node -p "require('./manifest.json').version")
+          package_version=$(node -p "require('./package.json').version")
+          in_versions=$(node -p "Object.hasOwn(require('./versions.json'), '${tag}')")
+          if [ "$tag" != "$manifest_version" ]; then
+            echo "::error::Tag $tag does not match manifest.json version $manifest_version"; exit 1
+          fi
+          if [ "$tag" != "$package_version" ]; then
+            echo "::error::Tag $tag does not match package.json version $package_version"; exit 1
+          fi
+          if [ "$in_versions" != "true" ]; then
+            echo "::error::versions.json has no entry for $tag"; exit 1
+          fi
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      # A draft, so the notes and files can be checked before anyone can install it.
+      - name: Create a draft release with the plugin files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --draft \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes \
+            main.js manifest.json styles.css

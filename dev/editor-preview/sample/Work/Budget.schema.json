@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "columns": [
+    {
+      "id": "c7hbucfjs",
+      "name": "Name",
+      "type": "text",
+      "width": 240
+    },
+    {
+      "id": "cnkonoh2b",
+      "name": "Amount",
+      "type": "number",
+      "format": "currency",
+      "currency": "USD"
+    },
+    {
+      "id": "cqcykzvxs",
+      "name": "Category",
+      "type": "select"
+    },
+    {
+      "id": "cuwovmgss",
+      "name": "Date",
+      "type": "date"
+    }
+  ],
+  "views": [
+    {
+      "id": "v69dstjoa",
+      "name": "Table",
+      "type": "table",
+      "summaries": {
+        "cnkonoh2b": "sum"
+      }
+    }
+  ]
+}
